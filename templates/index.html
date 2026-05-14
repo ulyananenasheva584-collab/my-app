@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Звонок токсису</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+    </head>
+    <body>
+        <h1>Возьми телефон, детка, я знаю, ты хочешь позвонить мне</h1>
+        <img src="{{ url_for('static' filename='') }}">
+        <p>Количество звонков: <span id="likeCount">{{ likes }}</span></p>
+        <button onclick="sendLike()">Позвонить</button>
+        <p><small>Страницца обновлена {{ views }} раз(а)</small></p>
+
+        <script>
+            async function sendLike() {
+                const responce = await fetch('/like', {method: 'POST'})
+                const data = await responce.json()
+                document.getElementById('likeCount').innerHTML = data.likes
+            }
+        </script>
+    </body>
+</html>
